@@ -26,13 +26,16 @@
 pip install -r requirements.txt
 ```
 
-### 2. 一键生成今日早读
-```bash
-# 抓取近3天资讯，生成 Markdown + HTML 早读报告并打印终端概览
-python3 main.py
+### 2. 一键启动网页看板 / 生成今日早读
 
-# 生成后自动在浏览器打开精美的 HTML 早读页面
-python3 main.py --open
+> ♻️ **每日覆盖机制**：每次运行都会先清空 `output/` 中的旧数据，仅保留最新一期看板与报告（不保留上一日数据）。
+
+```bash
+# 方式 A：启动本地网页看板服务（推荐，支持在网页内直接点击“立即抓取并覆盖更新”）
+python3 main.py --serve --open
+
+# 方式 B：单次抓取并覆盖生成静态看板文件（output/index.html、output/latest.md、output/latest.json）
+python3 main.py
 
 # 只看指定板块，或调整抓取天数
 python3 main.py --topics coal aluminum macro_cn --days 5
@@ -41,9 +44,10 @@ python3 main.py --topics coal aluminum macro_cn --days 5
 python3 main.py --list-modules
 ```
 
-生成的报告默认保存在 `output/` 目录下：
-- `output/YYYY-MM-DD_早读.html`（推荐用浏览器打开，支持按板块/国内外筛选，鼠标悬停术语可看解释）
-- `output/YYYY-MM-DD_早读.md`（纯文本，适合导入 Notion / Obsidian / 微信收藏）
+生成的最新文件固定保存在 `output/` 目录下（每次运行自动覆盖前一天）：
+- `output/index.html`（交互式网页看板，支持按板块/国内外/关键词筛选与热词速查）
+- `output/latest.md`（纯文本版早读，适合导入 Notion / Obsidian / 微信收藏）
+- `output/latest.json`（结构化 JSON 快照，供看板 API 或二次开发读取）
 
 ---
 

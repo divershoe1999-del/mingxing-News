@@ -7,7 +7,7 @@ from pathlib import Path
 
 from src.collectors import COLLECTOR_REGISTRY
 from src.config_loader import AppConfig, load_glossary, load_settings, load_topics
-from src.exporters import EXPORTER_REGISTRY
+from src.exporters import EXPORTER_REGISTRY, cleanup_output_dir
 from src.models import BriefingReport, GlossaryTerm, NewsItem, TopicConfig, TopicDigest
 from src.processors import PROCESSOR_REGISTRY, ProcessorContext
 
@@ -93,6 +93,9 @@ def run_pipeline(
         digests=digests,
         errors=errors,
     )
+
+    if config.overwrite_previous:
+        cleanup_output_dir(project_root / config.output_dir)
 
     generated_files: list[Path] = []
     for exporter_name in config.enabled_exporters:

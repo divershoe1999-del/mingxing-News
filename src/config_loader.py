@@ -28,6 +28,7 @@ class AppConfig:
     enabled_processors: list[str] = field(default_factory=list)
     enabled_exporters: list[str] = field(default_factory=list)
     output_dir: str = "output"
+    overwrite_previous: bool = True
     auto_open_html: bool = False
 
 
@@ -64,6 +65,7 @@ def load_settings(config_dir: Path) -> AppConfig:
         enabled_processors=list(processors.get("enabled", [])),
         enabled_exporters=list(exporters.get("enabled", [])),
         output_dir=str(exporters.get("output_dir", "output")),
+        overwrite_previous=bool(exporters.get("overwrite_previous", True)),
         auto_open_html=bool(exporters.get("auto_open_html", False)),
     )
 

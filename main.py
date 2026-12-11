@@ -11,6 +11,7 @@ from src.config_loader import load_topics
 from src.exporters import EXPORTER_REGISTRY
 from src.pipeline import run_pipeline
 from src.processors import PROCESSOR_REGISTRY
+from src.web_server import serve_dashboard
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
@@ -36,7 +37,18 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--open",
         action="store_true",
-        help="生成后自动用浏览器打开 HTML 早读页面",
+        help="生成后自动用浏览器打开 HTML 看板页面（配合 --serve 时打开本地服务地址）",
+    )
+    parser.add_argument(
+        "--serve",
+        action="store_true",
+        help="启动本地网页看板服务（支持在页面内点击一键刷新并覆盖前一天数据）",
+    )
+    parser.add_argument(
+        "--port",
+        type=int,
+        default=8000,
+        help="本地网页看板端口（默认 8000，配合 --serve 使用）",
     )
     parser.add_argument(
         "--list-modules",
@@ -58,6 +70,16 @@ def main(argv: list[str] | None = None) -> int:
         print("🔌 已注册采集器:", ", ".join(COLLECTOR_REGISTRY.list_names()))
         print("⚙️  已注册处理器:", ", ".join(PROCESSOR_REGISTRY.list_names()))
         print("📤 已注册导出器:", ", ".join(EXPORTER_REGISTRY.list_names()))
+        return 0
+
+    if args.serve:
+        serve_dashboard(
+            project_root=project_root,
+            port=args.port,
+            selected_topics=args.topics,
+            days_override=args.days,
+            open_browser=args.open,
+        )
         return 0
 
     _, files = run_pipeline(

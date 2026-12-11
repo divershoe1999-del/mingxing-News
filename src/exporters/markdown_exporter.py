@@ -28,10 +28,10 @@ class MarkdownExporter(BaseExporter):
     name = "markdown"
 
     def export(self, report: BriefingReport) -> Path:
-        out_dir = self.project_root / self.config.output_dir
-        out_dir.mkdir(parents=True, exist_ok=True)
+        out_dir = self.resolve_output_dir()
         date_str = report.generated_at.strftime("%Y-%m-%d")
-        out_path = out_dir / f"{date_str}_早读.md"
+        filename = "latest.md" if self.config.overwrite_previous else f"{date_str}_早读.md"
+        out_path = out_dir / filename
 
         lines: list[str] = [
             f"# {self.config.app_name}（{date_str}）",

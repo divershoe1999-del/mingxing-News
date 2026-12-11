@@ -27,6 +27,8 @@ exporters:
   enabled:
     - markdown
     - html
+    - json
     - console
   output_dir: "output"
-  auto_open_html: false     # 设为 true 可在生成后自动用浏览器打开早读页面
+  overwrite_previous: true  # 每天新数据覆盖前一天，不保留历史日报文件
+  auto_open_html: false     # 设为 true 可在生成后自动用浏览器打开看板页面

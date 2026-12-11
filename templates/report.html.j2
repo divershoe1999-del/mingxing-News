@@ -3,23 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{ config.app_name }} - {{ date_str }}</title>
+  <title>{{ config.app_name }} · 每日看板</title>
   <style>
     :root {
-      --bg: #f6f8fb;
+      --bg: #f1f5f9;
       --card: #ffffff;
-      --text: #1e293b;
+      --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
-      --primary: #1d4ed8;
+      --primary: #2563eb;
       --primary-soft: #eff6ff;
-      --cn-bg: #fef2f2;
-      --cn-text: #b91c1c;
-      --intl-bg: #ecfeff;
-      --intl-text: #0e7490;
+      --cn-color: #dc2626;
+      --intl-color: #0284c7;
       --tip-bg: #fffbeb;
       --tip-border: #fde68a;
       --tip-text: #92400e;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
     }
     * { box-sizing: border-box; }
     body {
@@ -27,51 +26,141 @@
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.55;
     }
     .container {
-      max-width: 1120px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 24px 16px 48px;
+      padding: 20px 18px 56px;
     }
-    header {
-      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    .topbar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 65%, #1d4ed8 100%);
       color: #fff;
-      padding: 28px 28px;
-      border-radius: 16px;
-      margin-bottom: 20px;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
-    }
-    header h1 { margin: 0 0 6px; font-size: 26px; }
-    header p { margin: 0; color: #cbd5e1; font-size: 14px; }
-    .meta-bar {
+      padding: 24px 28px;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
       display: flex;
+      justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-      font-size: 13px;
+      gap: 16px;
+      margin-bottom: 18px;
     }
-    .meta-pill {
-      background: rgba(255, 255, 255, 0.14);
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-    .toolbar {
+    .topbar h1 { margin: 0 0 6px; font-size: 24px; letter-spacing: 0.3px; }
+    .topbar p { margin: 0; color: #cbd5e1; font-size: 13px; }
+    .topbar-meta {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      align-items: center;
-      margin-bottom: 20px;
-      background: var(--card);
-      padding: 12px 16px;
+      margin-top: 12px;
+      font-size: 12px;
+    }
+    .pill {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px 11px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+    .pill-warn {
+      background: rgba(245, 158, 11, 0.25);
+      border: 1px solid rgba(253, 230, 138, 0.4);
+    }
+    .refresh-btn {
+      background: #fff;
+      color: #1e3a8a;
+      border: none;
+      padding: 10px 18px;
       border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .refresh-btn:hover { transform: translateY(-1px); }
+    .refresh-btn:disabled { opacity: 0.65; cursor: wait; }
+    .toast {
+      display: none;
+      margin-bottom: 14px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 13px;
+    }
+    .toast.show { display: block; }
+
+    /* KPI 概览卡片 */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--card);
       border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+    .kpi-value { font-size: 28px; font-weight: 800; color: var(--text); line-height: 1.15; }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .ratio-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      display: flex;
+      margin-top: 10px;
+    }
+    .ratio-cn { background: var(--cn-color); }
+    .ratio-intl { background: var(--intl-color); }
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .mini-chip {
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      color: var(--text);
+    }
+    .mini-chip:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* 吸顶筛选工具栏 */
+    .toolbar {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
     .filter-btn {
       border: 1px solid var(--border);
       background: #fff;
       color: var(--text);
-      padding: 6px 12px;
+      padding: 5px 12px;
       border-radius: 999px;
       font-size: 13px;
       cursor: pointer;
@@ -83,28 +172,38 @@
       border-color: var(--primary);
       color: #fff;
     }
-    .divider { width: 1px; height: 20px; background: var(--border); margin: 0 4px; }
+    .search-input {
+      margin-left: auto;
+      min-width: 240px;
+      flex: 1 1 240px;
+      max-width: 340px;
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+    .divider { width: 1px; height: 18px; background: var(--border); margin: 0 2px; }
+
+    /* 板块看板卡片 */
     .topic-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 20px 22px;
-      margin-bottom: 20px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
     }
     .topic-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
       margin-bottom: 12px;
     }
-    .topic-title {
-      font-size: 20px;
-      font-weight: 700;
-      margin: 0;
-    }
+    .topic-title { margin: 0; font-size: 20px; font-weight: 800; }
     .badge {
       font-size: 12px;
       padding: 3px 10px;
@@ -116,10 +215,10 @@
     .beginner-box {
       background: var(--tip-bg);
       border: 1px solid var(--tip-border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 12px 14px;
       margin-bottom: 16px;
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--tip-text);
     }
     .indicators {
@@ -138,24 +237,33 @@
     }
     .regions-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+    }
+    .region-col {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
     }
     .region-col h3 {
       margin: 0 0 10px;
-      font-size: 15px;
+      font-size: 14px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
     }
     .news-list { list-style: none; padding: 0; margin: 0; }
     .news-item {
       padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 10px;
-      margin-bottom: 10px;
-      background: #fcfdff;
+      margin-bottom: 9px;
+      background: #fff;
+      transition: border-color 0.15s ease;
     }
+    .news-item:last-child { margin-bottom: 0; }
+    .news-item:hover { border-color: #93c5fd; }
     .news-item a {
       color: var(--text);
       text-decoration: none;
@@ -165,17 +273,9 @@
       margin-bottom: 4px;
     }
     .news-item a:hover { color: var(--primary); text-decoration: underline; }
-    .news-meta {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-    .news-summary {
-      font-size: 13px;
-      color: #475569;
-      margin: 4px 0 0;
-    }
-    .term-tags { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .news-meta { font-size: 12px; color: var(--muted); }
+    .news-summary { font-size: 12.5px; color: #475569; margin: 5px 0 0; }
+    .term-tags { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 5px; }
     .term-tag {
       font-size: 11px;
       background: #eef2ff;
@@ -184,48 +284,127 @@
       border-radius: 5px;
       cursor: help;
     }
-    .glossary-box {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--border);
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .glossary-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #f8fafc;
       font-size: 13px;
     }
-    .glossary-box ul { margin: 6px 0 0; padding-left: 18px; color: #475569; }
-    .empty-tip { color: var(--muted); font-size: 13px; padding: 8px 0; }
+    .glossary-card strong { color: #1e3a8a; display: block; margin-bottom: 4px; }
+    .empty-tip { color: var(--muted); font-size: 13px; padding: 6px 0; }
     .hidden { display: none !important; }
     footer {
       text-align: center;
       color: var(--muted);
       font-size: 12px;
-      margin-top: 28px;
+      margin-top: 26px;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <h1>📰 {{ config.app_name }}</h1>
-      <p>{{ config.subtitle }}</p>
-      <div class="meta-bar">
-        <span class="meta-pill">📅 日期：{{ date_str }}</span>
-        <span class="meta-pill">🕒 时间范围：近 {{ report.days_back }} 天</span>
-        <span class="meta-pill">📚 收录资讯：{{ report.total_news_count }} 条</span>
+    <header class="topbar">
+      <div>
+        <h1>📰 {{ config.app_name }} · 每日看板</h1>
+        <p>{{ config.subtitle }}</p>
+        <div class="topbar-meta">
+          <span class="pill">🕒 更新时间：{{ report.generated_at.strftime('%Y-%m-%d %H:%M:%S') }}</span>
+          <span class="pill">📅 抓取范围：近 {{ report.days_back }} 天</span>
+          <span class="pill pill-warn">♻️ 每日覆盖旧数据（仅保留最新一期）</span>
+        </div>
+      </div>
+      <div>
+        <button id="refreshBtn" class="refresh-btn" onclick="refreshDashboard()">
+          🔄 立即抓取并覆盖更新
+        </button>
       </div>
     </header>
 
+    <div id="toast" class="toast"></div>
+
+    <!-- KPI 看板概览区 -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">📚 今日资讯总量</div>
+        <div class="kpi-value">{{ report.total_news_count }} <span style="font-size:14px;font-weight:500;color:var(--muted)">条</span></div>
+        <div class="ratio-bar" title="国内 {{ dashboard_stats.domestic_pct }}% / 国际 {{ dashboard_stats.international_pct }}%">
+          <div class="ratio-cn" style="width: {{ dashboard_stats.domestic_pct }}%"></div>
+          <div class="ratio-intl" style="width: {{ dashboard_stats.international_pct }}%"></div>
+        </div>
+        <div class="kpi-sub">🇨🇳 国内 {{ dashboard_stats.domestic_total }} 条 ({{ dashboard_stats.domestic_pct }}%) · 🌍 国际 {{ dashboard_stats.international_total }} 条 ({{ dashboard_stats.international_pct }}%)</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">🏭 大宗商品板块</div>
+        <div class="kpi-value">{{ dashboard_stats.sector_count }} <span style="font-size:14px;font-weight:500;color:var(--muted)">条</span></div>
+        <div class="chip-list">
+          {% for d in report.digests if d.topic.category == 'sector' %}
+          <span class="mini-chip" onclick="focusTopic('{{ d.topic.id }}')">{{ d.topic.icon }} {{ d.topic.name.split(' ')[0] }} ({{ d.total_count }})</span>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">📊 宏观经济数据</div>
+        <div class="kpi-value">{{ dashboard_stats.macro_count }} <span style="font-size:14px;font-weight:500;color:var(--muted)">条</span></div>
+        <div class="chip-list">
+          {% for d in report.digests if d.topic.category == 'macro' %}
+          <span class="mini-chip" onclick="focusTopic('{{ d.topic.id }}')">{{ d.topic.icon }} {{ d.topic.name }} ({{ d.total_count }})</span>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">📖 今日高频金融术语</div>
+        {% if dashboard_stats.top_terms %}
+        <div class="chip-list">
+          {% for t in dashboard_stats.top_terms %}
+          <span class="mini-chip" title="{{ t.explanation }}" onclick="searchKeyword('{{ t.term.split(' ')[0] }}')">
+            {{ t.term }} · {{ t.count }}次
+          </span>
+          {% endfor %}
+        </div>
+        <div class="kpi-sub">点击热词可筛选相关新闻，悬停查看新手解释</div>
+        {% else %}
+        <div class="kpi-sub">今日资讯暂无匹配的高频专业术语</div>
+        {% endif %}
+      </div>
+    </section>
+
+    <!-- 吸顶筛选栏 -->
     <div class="toolbar">
-      <strong>筛选：</strong>
-      <button class="filter-btn active" onclick="filterCategory('all', this)">全部板块</button>
-      <button class="filter-btn" onclick="filterCategory('sector', this)">大宗商品行业</button>
-      <button class="filter-btn" onclick="filterCategory('macro', this)">宏观数据</button>
-      <span class="divider"></span>
-      <button class="filter-btn active" onclick="filterRegion('all', this)">国内 + 国际</button>
-      <button class="filter-btn" onclick="filterRegion('domestic', this)">仅看国内</button>
-      <button class="filter-btn" onclick="filterRegion('international', this)">仅看国际</button>
+      <div class="toolbar-row">
+        <strong>维度：</strong>
+        <button class="filter-btn cat-btn active" onclick="setCategory('all', this)">全部</button>
+        <button class="filter-btn cat-btn" onclick="setCategory('sector', this)">大宗商品行业</button>
+        <button class="filter-btn cat-btn" onclick="setCategory('macro', this)">宏观数据</button>
+        <span class="divider"></span>
+        <button class="filter-btn reg-btn active" onclick="setRegion('all', this)">国内 + 国际</button>
+        <button class="filter-btn reg-btn" onclick="setRegion('domestic', this)">🇨🇳 仅国内</button>
+        <button class="filter-btn reg-btn" onclick="setRegion('international', this)">🌍 仅国际</button>
+        <input id="searchBox" class="search-input" type="search" placeholder="🔍 搜索标题、摘要、来源或术语..." oninput="applyFilters()" />
+      </div>
+      <div class="toolbar-row">
+        <strong>板块：</strong>
+        <button class="filter-btn topic-btn active" data-topic="all" onclick="focusTopic('all')">全部板块</button>
+        {% for d in report.digests %}
+        <button class="filter-btn topic-btn" data-topic="{{ d.topic.id }}" onclick="focusTopic('{{ d.topic.id }}')">
+          {{ d.topic.icon }} {{ d.topic.name.split(' ')[0] }} ({{ d.total_count }})
+        </button>
+        {% endfor %}
+      </div>
     </div>
 
+    <!-- 各板块卡片 -->
     {% for digest in report.digests %}
-    <section class="topic-card" data-category="{{ digest.topic.category }}">
+    <section class="topic-card" data-category="{{ digest.topic.category }}" data-topic-id="{{ digest.topic.id }}">
       <div class="topic-header">
         <h2 class="topic-title">{{ digest.topic.icon }} {{ digest.topic.name }}</h2>
         <span class="badge {{ 'badge-sector' if digest.topic.category == 'sector' else 'badge-macro' }}">
@@ -248,11 +427,11 @@
 
       <div class="regions-grid">
         <div class="region-col" data-region="domestic">
-          <h3>🇨🇳 国内动态 ({{ digest.domestic_items | length }})</h3>
+          <h3><span>🇨🇳 国内动态</span><span>{{ digest.domestic_items | length }} 条</span></h3>
           {% if digest.domestic_items %}
           <ul class="news-list">
             {% for item in digest.domestic_items %}
-            <li class="news-item">
+            <li class="news-item" data-search="{{ (item.title ~ ' ' ~ item.summary ~ ' ' ~ item.source) | lower }}">
               <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.title }}</a>
               <div class="news-meta">{{ item.source }} · {{ item.published_str }}</div>
               {% if item.summary %}
@@ -274,11 +453,11 @@
         </div>
 
         <div class="region-col" data-region="international">
-          <h3>🌍 国际动态 ({{ digest.international_items | length }})</h3>
+          <h3><span>🌍 国际动态</span><span>{{ digest.international_items | length }} 条</span></h3>
           {% if digest.international_items %}
           <ul class="news-list">
             {% for item in digest.international_items %}
-            <li class="news-item">
+            <li class="news-item" data-search="{{ (item.title ~ ' ' ~ item.summary ~ ' ' ~ item.source) | lower }}">
               <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.title }}</a>
               <div class="news-meta">{{ item.source }} · {{ item.published_str }}</div>
               {% if item.summary %}
@@ -299,19 +478,26 @@
           {% endif %}
         </div>
       </div>
-
-      {% if config.beginner_mode and digest.glossary_notes %}
-      <div class="glossary-box">
-        <strong>📖 本板块出现术语解释：</strong>
-        <ul>
-          {% for term in digest.glossary_notes %}
-          <li><strong>{{ term.term }}：</strong>{{ term.explanation }}</li>
-          {% endfor %}
-        </ul>
-      </div>
-      {% endif %}
     </section>
     {% endfor %}
+
+    <!-- 今日术语速查看板 -->
+    {% if config.beginner_mode and dashboard_stats.all_glossary %}
+    <section class="topic-card">
+      <div class="topic-header">
+        <h2 class="topic-title">📖 今日新手金融词典速查</h2>
+        <span class="badge badge-macro">共 {{ dashboard_stats.all_glossary | length }} 个核心概念</span>
+      </div>
+      <div class="glossary-grid">
+        {% for g in dashboard_stats.all_glossary %}
+        <div class="glossary-card">
+          <strong>{{ g.term }}</strong>
+          <span>{{ g.explanation }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
 
     {% if report.errors %}
     <section class="topic-card">
@@ -325,32 +511,105 @@
     {% endif %}
 
     <footer>
-      金融行业新闻早读 · 面向金融初学者的模块化资讯整理工具（仅供学习与信息参考，不构成投资建议）
+      金融行业新闻早读 · 每日覆盖更新网页看板（仅供金融学习与资讯参考，不构成投资建议）
     </footer>
   </div>
 
   <script>
-    function filterCategory(cat, btn) {
-      btn.parentElement.querySelectorAll('.filter-btn').forEach((b, idx) => {
-        if (idx < 3) b.classList.remove('active');
-      });
+    const state = {
+      category: 'all',
+      region: 'all',
+      topic: 'all',
+      query: ''
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 4500);
+    }
+
+    function setCategory(cat, btn) {
+      state.category = cat;
+      state.topic = 'all';
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      document.querySelectorAll('.topic-card[data-category]').forEach(card => {
-        const match = cat === 'all' || card.dataset.category === cat;
-        card.classList.toggle('hidden', !match);
+      syncTopicButtons();
+      applyFilters();
+    }
+
+    function setRegion(reg, btn) {
+      state.region = reg;
+      document.querySelectorAll('.reg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyFilters();
+    }
+
+    function focusTopic(topicId) {
+      state.topic = (state.topic === topicId && topicId !== 'all') ? 'all' : topicId;
+      syncTopicButtons();
+      applyFilters();
+    }
+
+    function syncTopicButtons() {
+      document.querySelectorAll('.topic-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.topic === state.topic);
       });
     }
 
-    function filterRegion(reg, btn) {
-      const buttons = btn.parentElement.querySelectorAll('.filter-btn');
-      buttons.forEach((b, idx) => {
-        if (idx >= 3) b.classList.remove('active');
+    function searchKeyword(kw) {
+      const box = document.getElementById('searchBox');
+      box.value = kw;
+      applyFilters();
+    }
+
+    function applyFilters() {
+      state.query = (document.getElementById('searchBox').value || '').trim().toLowerCase();
+
+      document.querySelectorAll('.topic-card[data-topic-id]').forEach(card => {
+        const matchCat = state.category === 'all' || card.dataset.category === state.category;
+        const matchTopic = state.topic === 'all' || card.dataset.topicId === state.topic;
+        let visibleItemsInCard = 0;
+
+        card.querySelectorAll('.region-col[data-region]').forEach(col => {
+          const matchReg = state.region === 'all' || col.dataset.region === state.region;
+          col.classList.toggle('hidden', !matchReg);
+          if (!matchReg) return;
+
+          col.querySelectorAll('.news-item').forEach(item => {
+            const hay = item.dataset.search || '';
+            const matchSearch = !state.query || hay.includes(state.query);
+            item.classList.toggle('hidden', !matchSearch);
+            if (matchSearch) visibleItemsInCard += 1;
+          });
+        });
+
+        const showCard = matchCat && matchTopic && (!state.query || visibleItemsInCard > 0);
+        card.classList.toggle('hidden', !showCard);
       });
-      btn.classList.add('active');
-      document.querySelectorAll('.region-col[data-region]').forEach(col => {
-        const match = reg === 'all' || col.dataset.region === reg;
-        col.classList.toggle('hidden', !match);
-      });
+    }
+
+    async function refreshDashboard() {
+      const btn = document.getElementById('refreshBtn');
+      if (window.location.protocol === 'file:') {
+        showToast('当前为本地静态文件预览。请运行 python3 main.py --serve 启动看板服务，即可在网页内一键刷新覆盖！');
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = '⏳ 正在抓取最新资讯并覆盖旧数据...';
+      try {
+        const resp = await fetch('/api/refresh', { method: 'POST' });
+        const data = await resp.json();
+        if (!resp.ok || !data.ok) {
+          throw new Error(data.error || '刷新失败');
+        }
+        window.location.reload();
+      } catch (err) {
+        showToast('刷新失败：' + err.message);
+        btn.disabled = false;
+        btn.textContent = '🔄 立即抓取并覆盖更新';
+      }
     }
   </script>
 </body>
