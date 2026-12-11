@@ -13,11 +13,11 @@ topics:
       - "澳大利亚纽卡斯尔港(NEWC)煤价"
     queries:
       domestic:
-        - "煤炭 价格 动力煤 焦煤 财经"
-        - "煤价 煤炭供需 煤炭股票"
+        - "煤炭 动力煤 焦煤 价格"
+        - "煤炭 市场 供需"
       international:
-        - "coal price thermal coking coal market"
-        - "global coal supply export Indonesia Australia"
+        - "coal price thermal coking"
+        - "global coal market supply"
     match_keywords:
       - "煤"
       - "动力煤"
@@ -37,11 +37,11 @@ topics:
       - "电网投资与代理购电价格"
     queries:
       domestic:
-        - "电力 用电量 电价 火电 绿电 财经"
-        - "电网 电力市场化 发电量"
+        - "电力 用电量 电价"
+        - "火电 绿电 电网"
       international:
-        - "electricity price power grid utility market"
-        - "global power demand renewable energy coal power"
+        - "electricity price power grid"
+        - "global power demand utility"
     match_keywords:
       - "电"
       - "用电量"
@@ -67,11 +67,11 @@ topics:
       - "氧化铝价格与铝社会库存"
     queries:
       domestic:
-        - "电解铝 氧化铝 铝价 沪铝"
-        - "铝土矿 铝库存 铝业 财经"
+        - "电解铝 氧化铝 铝价"
+        - "沪铝 铝库存"
       international:
-        - "aluminum price LME alumina market"
-        - "aluminium supply smelter bauxite"
+        - "aluminum price LME"
+        - "alumina bauxite supply"
     match_keywords:
       - "铝"
       - "电解铝"
@@ -93,11 +93,11 @@ topics:
       - "光伏装机与硅片排产"
     queries:
       domestic:
-        - "工业硅 多晶硅 硅料 期货 价格"
-        - "光伏 硅片 有机硅 财经"
+        - "工业硅 多晶硅 期货"
+        - "硅料 光伏 价格"
       international:
-        - "polysilicon silicon metal price solar market"
-        - "silicon supply semiconductor wafer solar"
+        - "polysilicon price solar"
+        - "silicon metal market"
     match_keywords:
       - "硅"
       - "工业硅"
@@ -119,11 +119,11 @@ topics:
       - "磷矿石价格与春耕/出口政策"
     queries:
       domestic:
-        - "化肥 尿素 钾肥 磷肥 价格 财经"
-        - "农资 尿素期货 磷矿石"
+        - "化肥 尿素 价格"
+        - "钾肥 磷肥 行情"
       international:
-        - "fertilizer urea potash phosphate market price"
-        - "global fertilizer supply agriculture natural gas"
+        - "fertilizer urea price"
+        - "potash phosphate market"
     match_keywords:
       - "化肥"
       - "尿素"
@@ -148,10 +148,10 @@ topics:
       - "LPR 利率与社融/M2 增速"
     queries:
       domestic:
-        - "中国 PMI CPI PPI GDP 统计局"
-        - "央行 LPR 降准 降息 社融 宏观经济"
+        - "中国 PMI CPI PPI"
+        - "人民银行 LPR 降准 社融"
       international:
-        - "China GDP CPI PPI PMI economy PBOC"
+        - "China GDP CPI PMI PBOC"
     match_keywords:
       - "PMI"
       - "CPI"
@@ -161,8 +161,8 @@ topics:
       - "社融"
       - "降准"
       - "降息"
-      - "央行"
-      - "宏观"
+      - "人民银行"
+      - "中国央行"
       - "统计局"
       - "M2"
       - "PBOC"

@@ -9,7 +9,10 @@ import re
 from typing import Iterable
 
 from bs4 import BeautifulSoup
-from defusedxml import ElementTree as ET
+try:
+    from defusedxml import ElementTree as ET
+except ImportError:  # pragma: no cover
+    from xml.etree import ElementTree as ET
 import requests
 
 from src.config_loader import AppConfig

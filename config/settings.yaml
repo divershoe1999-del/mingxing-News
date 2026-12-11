@@ -4,10 +4,10 @@ app:
   beginner_mode: true
 
 fetch:
-  days_back: 3              # 默认抓取最近几天的资讯
+  days_back: 7              # 默认抓取最近几天的资讯（兼顾小众大宗商品更新频率）
   max_items_per_topic: 8    # 每个板块最多展示的新闻条数（国内+国际合计或各自上限）
   max_per_region: 5         # 每个板块内“国内”与“国际”各自最多保留条数
-  timeout_seconds: 12       # 单个网络请求超时时间
+  timeout_seconds: 6        # 单个网络请求超时时间
   user_agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
   proxy: ""                 # 如需代理可填写，如 "http://127.0.0.1:7890"
 
