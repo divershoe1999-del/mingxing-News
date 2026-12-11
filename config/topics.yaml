@@ -1,0 +1,202 @@
+# 板块与宏观主题配置
+# 扩展说明：想新增行业（例如“铜”、“锂电池”、“航运”），只需按相同格式新增一个板块即可！
+
+topics:
+  - id: coal
+    name: "煤炭 (Coal)"
+    category: "sector"
+    icon: "🪨"
+    beginner_intro: "煤炭是国内能源“压舱石”。不仅决定火电发电成本，也影响焦炭钢铁和煤化工（如煤制尿素）的利润。"
+    key_indicators:
+      - "秦皇岛5500大卡动力煤价"
+      - "郑煤/焦煤/焦炭期货"
+      - "澳大利亚纽卡斯尔港(NEWC)煤价"
+    queries:
+      domestic:
+        - "煤炭 价格 动力煤 焦煤 财经"
+        - "煤价 煤炭供需 煤炭股票"
+      international:
+        - "coal price thermal coking coal market"
+        - "global coal supply export Indonesia Australia"
+    match_keywords:
+      - "煤"
+      - "动力煤"
+      - "焦煤"
+      - "焦炭"
+      - "coal"
+      - "coking"
+
+  - id: power
+    name: "电力 (Power)"
+    category: "sector"
+    icon: "⚡"
+    beginner_intro: "全社会用电量被称为经济“晴雨表”，反映工厂开工冷暖；同时电价市场化改革与煤电、水电、绿电消纳直接决定电力公司业绩。"
+    key_indicators:
+      - "全社会用电量同比增速"
+      - "火电/水电/新能源发电量"
+      - "电网投资与代理购电价格"
+    queries:
+      domestic:
+        - "电力 用电量 电价 火电 绿电 财经"
+        - "电网 电力市场化 发电量"
+      international:
+        - "electricity price power grid utility market"
+        - "global power demand renewable energy coal power"
+    match_keywords:
+      - "电"
+      - "用电量"
+      - "电价"
+      - "火电"
+      - "水电"
+      - "绿电"
+      - "电网"
+      - "电力"
+      - "power"
+      - "electricity"
+      - "grid"
+      - "utility"
+
+  - id: aluminum
+    name: "铝 (Aluminum)"
+    category: "sector"
+    icon: "🔩"
+    beginner_intro: "电解铝俗称“固态电力”，每吨耗电约1.35万度，电费占成本近四成！因此煤价、水电丰枯会传导至铝价；下游联系着地产门窗、新能源汽车与电网建设。"
+    key_indicators:
+      - "LME（伦敦金属交易所）期铝"
+      - "SHFE（上期所）沪铝主力"
+      - "氧化铝价格与铝社会库存"
+    queries:
+      domestic:
+        - "电解铝 氧化铝 铝价 沪铝"
+        - "铝土矿 铝库存 铝业 财经"
+      international:
+        - "aluminum price LME alumina market"
+        - "aluminium supply smelter bauxite"
+    match_keywords:
+      - "铝"
+      - "电解铝"
+      - "氧化铝"
+      - "铝土矿"
+      - "aluminum"
+      - "aluminium"
+      - "alumina"
+      - "bauxite"
+
+  - id: silicon
+    name: "硅 (Silicon)"
+    category: "sector"
+    icon: "💎"
+    beginner_intro: "金融市场常看“工业硅”与“多晶硅”：工业硅是上游原材料，生产高耗能、看电价；多晶硅是光伏组件核心原料，价格涨跌直接影响光伏板块盈利。"
+    key_indicators:
+      - "广期所工业硅/多晶硅期货"
+      - "N型/致密硅料周度均价"
+      - "光伏装机与硅片排产"
+    queries:
+      domestic:
+        - "工业硅 多晶硅 硅料 期货 价格"
+        - "光伏 硅片 有机硅 财经"
+      international:
+        - "polysilicon silicon metal price solar market"
+        - "silicon supply semiconductor wafer solar"
+    match_keywords:
+      - "硅"
+      - "工业硅"
+      - "多晶硅"
+      - "硅料"
+      - "硅片"
+      - "有机硅"
+      - "silicon"
+      - "polysilicon"
+
+  - id: fertilizer
+    name: "化肥 (Fertilizer)"
+    category: "sector"
+    icon: "🌾"
+    beginner_intro: "化肥以氮肥（尿素）、磷肥、钾肥为主。国内尿素多由煤炭制取，海外多用天然气，因此化肥连接着能源成本与农业粮食安全。"
+    key_indicators:
+      - "郑商所尿素期货与现货价"
+      - "氯化钾进口/港口价格"
+      - "磷矿石价格与春耕/出口政策"
+    queries:
+      domestic:
+        - "化肥 尿素 钾肥 磷肥 价格 财经"
+        - "农资 尿素期货 磷矿石"
+      international:
+        - "fertilizer urea potash phosphate market price"
+        - "global fertilizer supply agriculture natural gas"
+    match_keywords:
+      - "化肥"
+      - "尿素"
+      - "钾肥"
+      - "磷肥"
+      - "复合肥"
+      - "磷矿"
+      - "氮肥"
+      - "fertilizer"
+      - "urea"
+      - "potash"
+      - "phosphate"
+
+  - id: macro_cn
+    name: "国内宏观数据"
+    category: "macro"
+    icon: "🇨🇳"
+    beginner_intro: "国内宏观是商品与股市的“大气候”：PMI看制造业冷暖，PPI反映工业品出厂价格，LPR/降准降息反映市场资金松紧度。"
+    key_indicators:
+      - "中国制造业 PMI（50为荣枯线）"
+      - "CPI 与 PPI 同比增速"
+      - "LPR 利率与社融/M2 增速"
+    queries:
+      domestic:
+        - "中国 PMI CPI PPI GDP 统计局"
+        - "央行 LPR 降准 降息 社融 宏观经济"
+      international:
+        - "China GDP CPI PPI PMI economy PBOC"
+    match_keywords:
+      - "PMI"
+      - "CPI"
+      - "PPI"
+      - "GDP"
+      - "LPR"
+      - "社融"
+      - "降准"
+      - "降息"
+      - "央行"
+      - "宏观"
+      - "统计局"
+      - "M2"
+      - "PBOC"
+      - "China"
+
+  - id: macro_global
+    name: "国际宏观数据"
+    category: "macro"
+    icon: "🌍"
+    beginner_intro: "国际大宗商品多以美元计价。美联储加息或降息、美国非农就业与CPI通胀数据会驱动美元指数波动，从而影响全球能源与金属价格。"
+    key_indicators:
+      - "美联储 FOMC 利率决议"
+      - "美国 CPI 通胀与非农就业(NFP)"
+      - "美元指数(DXY)与10年期美债收益率"
+    queries:
+      domestic:
+        - "美联储 降息 加息 美国CPI 非农 美元指数"
+        - "欧洲央行 全球经济 国际宏观 数据"
+      international:
+        - "Federal Reserve FOMC interest rate US CPI nonfarm payroll"
+        - "US GDP inflation ECB dollar index treasury yield"
+    match_keywords:
+      - "美联储"
+      - "非农"
+      - "美元"
+      - "美债"
+      - "欧洲央行"
+      - "通胀"
+      - "利率"
+      - "Fed"
+      - "FOMC"
+      - "CPI"
+      - "GDP"
+      - "payroll"
+      - "inflation"
+      - "ECB"
+      - "yield"

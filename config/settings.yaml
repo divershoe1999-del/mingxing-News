@@ -1,0 +1,32 @@
+app:
+  name: "金融行业新闻早读"
+  subtitle: "大宗商品（煤·电·铝·硅·化肥）与国内外宏观早报"
+  beginner_mode: true
+
+fetch:
+  days_back: 3              # 默认抓取最近几天的资讯
+  max_items_per_topic: 8    # 每个板块最多展示的新闻条数（国内+国际合计或各自上限）
+  max_per_region: 5         # 每个板块内“国内”与“国际”各自最多保留条数
+  timeout_seconds: 12       # 单个网络请求超时时间
+  user_agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+  proxy: ""                 # 如需代理可填写，如 "http://127.0.0.1:7890"
+
+collectors:
+  enabled:
+    - bing_rss              # Bing 新闻 RSS（国内网络通常可直接访问，支持中英文检索）
+    - google_rss            # Google News RSS（国际新闻覆盖全，国内需网络可达）
+    - cn_finance_feed       # 国内财经快讯公开接口（新浪财经等，带容错降级）
+
+processors:
+  enabled:
+    - dedup                 # 标题与链接去重
+    - classifier            # 相关性打分、国内/国际标签校验与排序
+    - beginner_helper       # 自动匹配金融初学者术语小贴士
+
+exporters:
+  enabled:
+    - markdown
+    - html
+    - console
+  output_dir: "output"
+  auto_open_html: false     # 设为 true 可在生成后自动用浏览器打开早读页面
