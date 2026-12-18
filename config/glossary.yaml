@@ -49,3 +49,15 @@ terms:
   - term: "美元指数 / 美债收益率"
     aliases: ["美元指数", "美债收益率", "DXY", "treasury yield"]
     explanation: "美元指数衡量美元相对一篮子货币的强弱。通常美元走强时，以美元计价的国际大宗商品（如铝、煤炭）价格容易承压。"
+
+  - term: "REITs / 公募REITs"
+    aliases: ["REITs", "REIT", "公募REITs", "NAREIT"]
+    explanation: "不动产投资信托基金，把高速公路、产业园、保租房、商业地产等能持续收租收费的资产份额化上市，特点是高比例分红、走势受无风险利率影响明显。"
+
+  - term: "分派率 / 现金流分派率"
+    aliases: ["分派率", "现金流分派率", "派息率", "dividend yield"]
+    explanation: "类似股票的“股息率”，指买100元REITs一年大约能分到多少现金分红。分派率越高，通常代表当前收租现金回报越具吸引力。"
+
+  - term: "扩募"
+    aliases: ["扩募"]
+    explanation: "已上市的REITs再次募集资金购买新的优质基础设施或物业装入基金，有助于做大资产规模并分散单一项目风险。"

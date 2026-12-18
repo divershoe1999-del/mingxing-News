@@ -137,6 +137,31 @@ topics:
       - "potash"
       - "phosphate"
 
+  - id: reits
+    name: "REITs (不动产信托)"
+    category: "sector"
+    icon: "🏢"
+    beginner_intro: "REITs（不动产投资信托基金）相当于把高速公路、产业园、保租房、仓储物流或能源电站等“能稳定收租/收费的实物资产”打包上市。它通常把绝大部分可分配现金流用于分红，因此投资者既看底层资产出租率，也看市场利率变化（利率下行通常利好REITs估值）。"
+    key_indicators:
+      - "中证REITs全收益指数"
+      - "现金流分派率（类似股息率）"
+      - "底层资产出租率 / 车流量"
+      - "富时NAREIT指数与10年期美债收益率"
+    queries:
+      domestic:
+        - "公募REITs 扩募 发行 财经"
+        - "中证REITs 分派率 基础设施"
+      international:
+        - "REITs market dividend real estate"
+        - "US REITs NAREIT interest rate"
+    match_keywords:
+      - "REIT"
+      - "REITs"
+      - "公募REITs"
+      - "基础设施REITs"
+      - "扩募"
+      - "NAREIT"
+
   - id: macro_cn
     name: "国内宏观数据"
     category: "macro"

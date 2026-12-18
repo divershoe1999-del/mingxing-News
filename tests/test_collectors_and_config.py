@@ -22,6 +22,7 @@ class ConfigAndParsingTests(unittest.TestCase):
             "aluminum",
             "silicon",
             "fertilizer",
+            "reits",
             "macro_cn",
             "macro_global",
         }
